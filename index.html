@@ -33,10 +33,7 @@ const it=items(),n=it.reduce((a,i)=>a+i.q,0),t=it.reduce((a,i)=>a+i.sub,0);
 document.getElementById('bn').textContent='🛒 '+n+(n==1?' artículo':' artículos');document.getElementById('bt').textContent=f(t)+' · Ver pedido';
 document.getElementById('ls').innerHTML=it.length?it.map(i=>`<div class="ln"><div class="t">${i.p.n}</div><div class="r"><span>${lbl(i)} · ${f(i.u)}</span><span class="st" data-k="${i.k}"><button data-d="-1">−</button><span>${i.q}</span><button data-d="1">+</button></span></div><div class="r"><button class="rm" data-rm="${i.k}">Quitar</button><b>${f(i.sub)}</b></div></div>`).join(''):'<div class="empty">Tu pedido está vacío</div>';
 document.getElementById('tt').textContent='Total: '+f(t);
-const msg='Hola, quiero hacer este pedido:
-'+it.map(i=>`- ${i.q} x ${i.p.n} (${i.t=='s'?(i.q==1?'suelto':'sueltos'):(i.q==1?'caja':'cajas')+' de '+i.p.q+' pzas'}) = ${f(i.sub)}`).join('
-')+'
-Total: '+f(t);
+const msg='Hola, quiero hacer este pedido:\n'+it.map(i=>`- ${i.q} x ${i.p.n} (${i.t=='s'?(i.q==1?'suelto':'sueltos'):(i.q==1?'caja':'cajas')+' de '+i.p.q+' pzas'}) = ${f(i.sub)}`).join('\n')+'\nTotal: '+f(t);
 const a=document.getElementById('send');a.href='https://wa.me/52'+W+'?text='+encodeURIComponent(msg);a.classList.toggle('hide',!it.length)}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.d){const k=b.parentNode.dataset.k;set(k,(C[k]||0)+ +b.dataset.d)}else if(b.dataset.rm)set(b.dataset.rm,0);else if(b.id=='bar')document.getElementById('ov').classList.remove('hide');else if(b.id=='cl')document.getElementById('ov').classList.add('hide')});
 document.getElementById('ov').addEventListener('click',e=>{if(e.target.id=='ov')e.target.classList.add('hide')});render();</script></body></html>
